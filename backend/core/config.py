@@ -16,3 +16,6 @@ if len(JWT_SECRET) < 32:
     raise RuntimeError("JWT_SECRET requires at least 32 characters")
 SEED_DEMO = os.environ.get("SEED_DEMO", "").lower() == "true"
 WORKER_KEY = f"{PROJECT_ID}:worker:heartbeat"
+
+# How long a split inspection claim stays live before unmeasured items reopen.
+INSPECTION_CLAIM_SECONDS = int(os.environ.get("INSPECTION_CLAIM_SECONDS", "1800"))

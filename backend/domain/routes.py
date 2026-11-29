@@ -1,9 +1,10 @@
 """Public JSON API surface of the lettering service."""
 from fastapi import APIRouter
 
-from domain import calibration_routes, edition_routes, proof_routes
+from domain import calibration_routes, edition_routes, inspection_routes, proof_routes
 
 router = APIRouter()
 router.include_router(edition_routes.router)
 router.include_router(proof_routes.router)
+router.include_router(inspection_routes.router)
 router.include_router(calibration_routes.router)

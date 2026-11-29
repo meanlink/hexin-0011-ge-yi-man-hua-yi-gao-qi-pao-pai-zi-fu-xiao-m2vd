@@ -21,6 +21,15 @@ def demo():
                     "INSERT INTO users(username,password,role) VALUES (%s,%s,%s) ON CONFLICT DO NOTHING",
                     (role, encode_password(password), role),
                 )
+        # A second press reviewer so two people can split one edition's claims.
+        found = conn.execute("SELECT 1 FROM users WHERE username='reviewer'").fetchone()
+        if found is None:
+            password = os.environ.get("DEMO_REVIEWER_PASSWORD", "reviewer-hexin-demo")
+            conn.execute(
+                "INSERT INTO users(username,password,role) VALUES ('reviewer',%s,'admin') "
+                "ON CONFLICT DO NOTHING",
+                (encode_password(password),),
+            )
         seed(conn)
         tables = conn.execute(
             "SELECT tablename FROM pg_tables WHERE schemaname='public' ORDER BY tablename"

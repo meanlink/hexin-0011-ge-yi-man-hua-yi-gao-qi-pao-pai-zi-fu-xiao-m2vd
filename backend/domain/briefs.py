@@ -71,3 +71,7 @@ class CalibrationInput(GeometryInput, SettingInput):
     code: str = Field(pattern=r"^[A-Z][A-Z0-9-]{2,44}$")
     observed_spill: bool
     origin: str = Field(min_length=3, max_length=120)
+
+
+class InspectionClaimInput(Contract):
+    count: int = Field(ge=1, le=500)

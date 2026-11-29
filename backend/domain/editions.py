@@ -1,5 +1,6 @@
 """The edition row is the serialization point for all press mutations."""
 from core.errors import DomainError
+from domain import claim_ledger
 
 
 def edition(conn, edition_id, lock=False):
@@ -52,3 +53,5 @@ def supersede_page(conn, edition_id, page_no, reason):
         """,
         (reason, reason, edition_id, page_no),
     )
+    # A print that expired only voids the holds taken on that page.
+    claim_ledger.void_page(conn, edition_id, page_no)
